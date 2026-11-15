@@ -199,6 +199,10 @@ A few notes on the format:
   `_DWM_TAGS` on every window (its tag mask, bit 0 = tag 1) and
   `_DWM_VIEWED_TAGS` on the root (the tags any monitor shows):
   `xprop -root _DWM_VIEWED_TAGS`, `xprop _DWM_TAGS` and a click.
+- A `_NET_ACTIVE_WINDOW` request from a pager or tool (source indication 2,
+  as `xdotool windowactivate <win>` sends) shows the window's lowest tag if it
+  is hidden and focuses the window (dwm's focusonnetactive patch); one from an
+  application asking for its own window only marks it urgent, as in dwm.
 - A sticky window is visible on every tag of its monitor (dwm's sticky
   patch). `_NET_WM_STATE_STICKY` is supported, so a client can set the state
   itself, and `_NET_WM_STATE` lists both the fullscreen and the sticky state.

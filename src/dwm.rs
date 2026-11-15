@@ -1037,11 +1037,22 @@ impl Dwm {
                 let sticky = action == 1 || (action == 2 && !self.clients[c].issticky);
                 self.setsticky(c, sticky);
             }
-        } else if cme.message_type == self.netatom[NET_ACTIVE_WINDOW]
-            && Some(c) != self.mons[self.selmon].sel
-            && !self.clients[c].isurgent
-        {
-            self.seturgent(c, true);
+        } else if cme.message_type == self.netatom[NET_ACTIVE_WINDOW] {
+            /* focusonnetactive: a pager or tool such as xdotool (source indication 2)
+             * gets the window's tag shown and the window focused, an application
+             * asking for itself only the urgency hint */
+            let i = (0..self.config.tags.len()).find(|&i| self.clients[c].tags & 1 << i != 0);
+            let visible = self.isvisible(c);
+            if cme.data.get_long(0) == 2 && (visible || i.is_some()) {
+                if let (false, Some(i)) = (visible, i) {
+                    self.view(&Arg::Ui(1 << i));
+                }
+                self.focus(Some(c));
+                let selmon = self.selmon;
+                self.restack(selmon);
+            } else if Some(c) != self.mons[self.selmon].sel && !self.clients[c].isurgent {
+                self.seturgent(c, true);
+            }
         } else if cme.message_type == self.netatom[NET_WM_DESKTOP] {
             /* ewmhtags: move the window to a desktop (tag); every desktop makes it sticky */
             let i = cme.data.get_long(0);
