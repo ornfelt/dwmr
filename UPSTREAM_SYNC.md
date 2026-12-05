@@ -5,9 +5,9 @@ Maintained by the `dwmr-upstream-sync` skill. A hint, not the source of truth - 
 Source: the user's dwm fork, `~/.config/dwm` `master` (<https://github.com/ornfelt/dwm>).
 Baseline: `723a850` - Status bar font Propo, start dwmblocks with sb-start (2026-10-31), dwmr `ffeda55`.
 Everything up to and including the baseline was ported before this ledger existed.
-High-water mark: `9317eb9` `update upstream sync ledger` (every row up to and including this one is decided)
+High-water mark: `1f871ba` `update upstream sync ledger` (every row up to and including this one is decided)
 dwm HEAD when last checked: `1f871ba` `update upstream sync ledger` (2026-12-05)
-Remaining: `8` (`pending` and `asked` rows)
+Remaining: `0` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `ported` (the change carried over 1:1 to the matching
 dwmr code), `adapted` (ported, but reshaped for dwmr), `partial` (part ported, part skipped - the
@@ -44,14 +44,14 @@ Skip reasons: `housekeeping`, `already in dwmr`, `not applicable (rust)`, `not a
 | 13 | 2026-12-05 | `b920675` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
 | 14 | 2026-12-05 | `fc13f34` | suckless | code | check return value of XGetModifierMapping | skipped | as-is | - | already in dwmr (updatenumlockmask): it returns when `XGetModifierMapping` gives NULL (`modmap.is_null()`) since the port. |
 | 15 | 2026-12-05 | `9317eb9` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
-| 16 | 2026-12-05 | `e225308` | suckless | code | print an error if fork failed (resource / process limits) | pending | - | - |  |
-| 17 | 2026-12-05 | `bda91c5` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
-| 18 | 2026-12-05 | `8bb73be` | suckless | code | support spawning dmenu with more than 10 monitors | pending | - | - |  |
-| 19 | 2026-12-05 | `c4a5ec2` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
-| 20 | 2026-12-05 | `583a078` | suckless | code | setlayout: NUL terminate ltsymbol | pending | - | - |  |
-| 21 | 2026-12-05 | `8f71e48` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
-| 22 | 2026-12-05 | `cf3e00e` | suckless | code | replace strncpy with snprintf() | pending | - | - |  |
-| 23 | 2026-12-05 | `1f871ba` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
+| 16 | 2026-12-05 | `e225308` | suckless | code | print an error if fork failed (resource / process limits) | ported | as-is | `a410f22` | spawn: `fork()` returning -1 prints `dwmr: fork failed: <errno>` and returns (errno formatted like `util::die`); verified in Xvfb with RLIMIT_NPROC lowered. |
+| 17 | 2026-12-05 | `bda91c5` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
+| 18 | 2026-12-05 | `8bb73be` | suckless | code | support spawning dmenu with more than 10 monitors | skipped | as-is | - | already in dwmr (spawn): the argument after `-m` in `dmenucmd` is replaced with `selmon.num.to_string()`, no fixed `dmenumon` buffer, so any monitor number fits; config.def.h/config.h's `dmenumon[8]` has no counterpart (`commands.dmenucmd` keeps its `"0"` placeholder). |
+| 19 | 2026-12-05 | `c4a5ec2` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
+| 20 | 2026-12-05 | `583a078` | suckless | code | setlayout: NUL terminate ltsymbol | skipped | as-is | - | not applicable (rust): setlayout's `ltsymbol` is a `String` cut with `truncate_utf8(.., LTSYMBOL_SIZE - 1)`; there is no terminator to set. |
+| 21 | 2026-12-05 | `8f71e48` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
+| 22 | 2026-12-05 | `cf3e00e` | suckless | code | replace strncpy with snprintf() | skipped | as-is | - | not applicable (rust): arrangemon/createmon/setlayout already truncate with `truncate_utf8`, gettextprop's `copy_text` is `snprintf`-like (`truncate_utf8(size - 1)`, no padding) and the text is cleared up front like dwm's `text[0] = '\0'`; no behaviour change to carry. |
+| 23 | 2026-12-05 | `1f871ba` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
 
 ## Special handling
 
