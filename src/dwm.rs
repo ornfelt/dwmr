@@ -3292,7 +3292,12 @@ impl Dwm {
         // (close, setsid, sigaction, execvp) on data prepared before the fork,
         // and never returns.
         unsafe {
-            if libc::fork() == 0 {
+            let pid = libc::fork();
+            if pid == -1 {
+                eprintln!("dwmr: fork failed: {}", std::io::Error::last_os_error());
+                return;
+            }
+            if pid == 0 {
                 if !self.dpy.is_null() {
                     libc::close(XConnectionNumber(self.dpy));
                 }
