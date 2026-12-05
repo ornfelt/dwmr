@@ -1098,6 +1098,10 @@ impl Dwm {
 
         /* TODO: updategeom handling sucks, needs to be simplified */
         if ev.window == self.root {
+            if ev.width <= 0 || ev.height <= 0 {
+                return;
+            }
+
             let dirty = self.sw != ev.width || self.sh != ev.height;
             self.sw = ev.width;
             self.sh = ev.height;
