@@ -4074,40 +4074,40 @@ impl Dwm {
         }
         let cl = &mut self.clients[c];
         if size.flags & PBaseSize != 0 {
-            cl.basew = size.base_width;
-            cl.baseh = size.base_height;
+            cl.basew = 0.max(size.base_width);
+            cl.baseh = 0.max(size.base_height);
         } else if size.flags & PMinSize != 0 {
-            cl.basew = size.min_width;
-            cl.baseh = size.min_height;
+            cl.basew = 0.max(size.min_width);
+            cl.baseh = 0.max(size.min_height);
         } else {
             cl.basew = 0;
             cl.baseh = 0;
         }
         if size.flags & PResizeInc != 0 {
-            cl.incw = size.width_inc;
-            cl.inch = size.height_inc;
+            cl.incw = 0.max(size.width_inc);
+            cl.inch = 0.max(size.height_inc);
         } else {
             cl.incw = 0;
             cl.inch = 0;
         }
         if size.flags & PMaxSize != 0 {
-            cl.maxw = size.max_width;
-            cl.maxh = size.max_height;
+            cl.maxw = 0.max(size.max_width);
+            cl.maxh = 0.max(size.max_height);
         } else {
             cl.maxw = 0;
             cl.maxh = 0;
         }
         if size.flags & PMinSize != 0 {
-            cl.minw = size.min_width;
-            cl.minh = size.min_height;
+            cl.minw = 0.max(size.min_width);
+            cl.minh = 0.max(size.min_height);
         } else if size.flags & PBaseSize != 0 {
-            cl.minw = size.base_width;
-            cl.minh = size.base_height;
+            cl.minw = 0.max(size.base_width);
+            cl.minh = 0.max(size.base_height);
         } else {
             cl.minw = 0;
             cl.minh = 0;
         }
-        if size.flags & PAspect != 0 {
+        if size.flags & PAspect != 0 && size.min_aspect.x > 0 && size.max_aspect.y > 0 {
             cl.mina = size.min_aspect.y as f32 / size.min_aspect.x as f32;
             cl.maxa = size.max_aspect.x as f32 / size.max_aspect.y as f32;
         } else {
