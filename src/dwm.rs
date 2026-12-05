@@ -1751,11 +1751,11 @@ impl Dwm {
                 let bytes = std::slice::from_raw_parts(name.value, name.nitems as usize);
                 Self::copy_text(text, bytes, size);
             } else if XmbTextPropertyToTextList(dpy, &name, &mut list, &mut n) >= Success as c_int
-                && n > 0
                 && !list.is_null()
-                && !(*list).is_null()
             {
-                Self::copy_text(text, std::ffi::CStr::from_ptr(*list).to_bytes(), size);
+                if n > 0 && !(*list).is_null() {
+                    Self::copy_text(text, std::ffi::CStr::from_ptr(*list).to_bytes(), size);
+                }
                 XFreeStringList(list);
             }
             XFree(name.value as *mut _);
