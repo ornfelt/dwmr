@@ -5,9 +5,9 @@ Maintained by the `dwmr-upstream-sync` skill. A hint, not the source of truth - 
 Source: the user's dwm fork, `~/.config/dwm` `master` (<https://github.com/ornfelt/dwm>).
 Baseline: `723a850` - Status bar font Propo, start dwmblocks with sb-start (2026-10-31), dwmr `ffeda55`.
 Everything up to and including the baseline was ported before this ledger existed.
-High-water mark: `1bec41a` `update upstream sync ledger` (every row up to and including this one is decided)
+High-water mark: `9317eb9` `update upstream sync ledger` (every row up to and including this one is decided)
 dwm HEAD when last checked: `1f871ba` `update upstream sync ledger` (2026-12-05)
-Remaining: `12` (`pending` and `asked` rows)
+Remaining: `8` (`pending` and `asked` rows)
 
 Statuses: `pending` (not looked at yet), `ported` (the change carried over 1:1 to the matching
 dwmr code), `adapted` (ported, but reshaped for dwmr), `partial` (part ported, part skipped - the
@@ -40,10 +40,10 @@ Skip reasons: `housekeeping`, `already in dwmr`, `not applicable (rust)`, `not a
 | 9 | 2026-12-05 | `e6739b5` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
 | 10 | 2026-12-05 | `26b2d3a` | suckless | code | properly NUL terminate ltsymbol | skipped | as-is | - | not applicable (rust): `ltsymbol` is a `String` with no terminator; arrangemon and createmon already cut it with `truncate_utf8(.., LTSYMBOL_SIZE - 1)`. |
 | 11 | 2026-12-05 | `1bec41a` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
-| 12 | 2026-12-05 | `92becfc` | suckless | code | fix a possible memory leak if a list is empty for XmbTextPropertyToTextList | pending | - | - |  |
-| 13 | 2026-12-05 | `b920675` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
-| 14 | 2026-12-05 | `fc13f34` | suckless | code | check return value of XGetModifierMapping | pending | - | - |  |
-| 15 | 2026-12-05 | `9317eb9` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
+| 12 | 2026-12-05 | `92becfc` | suckless | code | fix a possible memory leak if a list is empty for XmbTextPropertyToTextList | ported | as-is | `f434e4f` | gettextprop: `XFreeStringList` whenever `XmbTextPropertyToTextList` succeeds (list non-NULL), copy only when `n > 0`. Applicable: the list is Xlib memory, dwmr leaked it like dwm. |
+| 13 | 2026-12-05 | `b920675` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
+| 14 | 2026-12-05 | `fc13f34` | suckless | code | check return value of XGetModifierMapping | skipped | as-is | - | already in dwmr (updatenumlockmask): it returns when `XGetModifierMapping` gives NULL (`modmap.is_null()`) since the port. |
+| 15 | 2026-12-05 | `9317eb9` | own | housekeeping | update upstream sync ledger | skipped | as-is | - | housekeeping: dwm's sync ledger. |
 | 16 | 2026-12-05 | `e225308` | suckless | code | print an error if fork failed (resource / process limits) | pending | - | - |  |
 | 17 | 2026-12-05 | `bda91c5` | own | housekeeping | update upstream sync ledger | pending | - | - |  |
 | 18 | 2026-12-05 | `8bb73be` | suckless | code | support spawning dmenu with more than 10 monitors | pending | - | - |  |
