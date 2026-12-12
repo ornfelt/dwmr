@@ -7,7 +7,7 @@ argument-hint: "[empty means every remaining commit within the run budget, or: s
 
 # Sync dwm commits into dwmr
 
-dwmr (`~/Code2/Rust/dwmr`, branch `main`, remote `origin` = `https://github.com/ornfelt/dwmr`)
+dwmr (`~/dev/rs/dwmr`, branch `main`, remote `origin` = `https://github.com/ornfelt/dwmr`)
 is a Rust port of the user's patched dwm. The **source** of this sync is that dwm:
 
 | | |
@@ -55,7 +55,7 @@ intent understood, and the equivalent change made by hand in the dwmr function o
 ## 1. Make sure both trees are ready
 
 ```bash
-cd ~/Code2/Rust/dwmr
+cd ~/dev/rs/dwmr
 git status --short             # must be clean before starting - otherwise stop and ask
 git -C ~/.config/dwm log -1 --format='%h %cs %s' master    # the source's current HEAD
 ```
@@ -421,5 +421,5 @@ entry with its repro and suggested fix, any special handling with its reason, an
 `~/.config/dwmr/config.toml` (updated, or what the user must add). Say how many `pending` rows were
 added and which rows a rebuild changed. Include the checks run and their results, the dwmr commits
 created, the new high-water mark and `upstream_info.txt`, and how many rows remain. Remind the
-user that the dwmc sync (`/dwmc-upstream-sync` in `~/Code2/C/dwmc`) can now follow the rows decided
+user that the dwmc sync (`/dwmc-upstream-sync` in `~/dev/c/dwmc`) can now follow the rows decided
 in this run. If stopped on a question, name the commit it is waiting on.
